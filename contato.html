@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colégio Paganoto - Contato</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="topo">
+        <div class="logo-area">
+            <img src="img/logo.png" alt="Logo do Colégio">
+            <span>Colégio Paganoto</span>
+        </div>
+        <nav>
+            <a href="index.html">Início</a>
+            <a href="contato.html" class="ativo">Contato</a>
+            <a href="professores.html">Professores</a>
+            <a href="calendario.html">Calendário</a>
+        </nav>
+    </header>
+
+    <main class="main">
+        <section class="main-texto">
+            <h1>Canais de Atendimento da Secretaria e Localização</h1>
+            <div class="linha"></div>
+            <p>
+                Nossa equipe de atendimento e a equipe de direção estão prontas para auxiliar pais, responsáveis, alunos e a comunidade externa. Utilize este espaço para sanar dúvidas complexas sobre o histórico escolar, equivalência de disciplinas, transferências estaduais ou agendamento com nossos pedagogos.
+            </p>
+            <a class="botao" target="_blank" href="https://waze.com">Traçar Rota via Waze</a>
+        </section>
+
+        <section class="main-imagem">
+            <div class="apresentacao canais-atendimento">
+                <h2>Canais Oficiais</h2>
+                <div class="link-contato-bloco">
+                    <p><strong>📞 Central Telefônica:</strong> (45) 3524-4371</p>
+                    <p><strong>✉️ E-mail Geral:</strong> fozmarianopaganoto@seed.pr.gov.br</p>
+                    <p><strong>📍 Localização Física:</strong> Rua Gaspar, 447 - Jardim Petrópolis</p>
+                    <p class="cep-texto">CEP: 85.868-250 | Foz do Iguaçu - PR</p>
+                </div>
+                <hr class="divisor-contato">
+                <div class="horario-funcionamento">
+                    <strong>⏰ Expediente da Secretaria:</strong>
+                    <ul>
+                        <li>Segunda a Quinta: 07:30 às 12:00 | 13:00 às 23:50</li>
+                        <li>Sexta-feira: 07:30 às 12:00 | 13:00 às 23:00</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="conteudo">
+            <div class="formulario-container"> 
+                <h2>Protocolo de Atendimento Digital</h2>
+                <p class="subtitulo-form">Preencha o formulário eletrônico. Cada envio gera um número de protocolo interno enviado ao seu e-mail para acompanhamento.</p>
+                
+                <form action="#" method="POST" class="form-contato">
+                    <div class="grupo-campo">
+                        <label for="nome">Nome Completo do Responsável ou Aluno Maior:</label>
+                        <input type="text" id="nome" name="nome" placeholder="Ex: João da Silva Sauro" required>
+                    </div>
+
+                    <div class="grupo-campo-duplo">
+                        <div class="grupo-campo">
+                            <label for="email">E-mail de Contato Principal:</label>
+                            <input type="email" id="email" name="email" placeholder="nome@provedor.com" required>
+                        </div>
+                        <div class="grupo-campo">
+                            <label for="telefone">WhatsApp ou Telefone Fixo:</label>
+                            <input type="tel" id="telefone" name="telefone" placeholder="(45) 99999-9999" required>
+                        </div>
+                    </div>
+
+                    <div class="grupo-campo">
+                        <label for="assunto">Setor Destinatário:</label>
+                        <select id="assunto" name="assunto" required>
+                            <option value="" disabled selected>Escolha o setor correto para acelerar o processo...</option>
+                            <option value="matricula">Novas Matrículas, Renovações e Transferências</option>
+                            <option value="documentos">Emissão de Históricos e Declarações Oficiais</option>
+                            <option value="pedagogico">Agendamento com a Equipe Pedagógica / Orientação</option>
+                            <option value="cursos">Coordenação dos Cursos Técnicos Integrados</option>
+                            <option value="outro">Direção Geral / Assuntos Diversos</option>
+                        </select>
+                    </div>
+
+                    <div class="grupo-campo">
+                        <label for="mensagem">Detalhamento da Solicitação ou Dúvida:</label>
+                        <textarea id="mensagem" name="mensagem" rows="6" placeholder="Forneça o máximo de detalhes possível (Ex: Nome do aluno, Turma, Ano de ingresso) para agilizarmos seu caso..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="botao-enviar">Protocolar Mensagem</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <p>&copy; 2026 Colégio Estadual Professor Mariano Camilo Paganoto. Todos os direitos reservados.</p>
+        <p>Jardim Petrópolis - Foz do Iguaçu, PR</p>
+    </footer>
+
+</body>
+</html>

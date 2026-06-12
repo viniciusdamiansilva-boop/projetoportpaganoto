@@ -1,0 +1,387 @@
+/* ==========================================================================
+   1. CONFIGURAÇÕES GERAIS E ANIMAÇÕES COGNITIVAS
+   ========================================================================== */
+   @import url('https://googleapis.com');
+
+   * {
+       margin: 0;
+       padding: 0;
+       box-sizing: border-box;
+       font-family: 'Inter', sans-serif;
+       scroll-behavior: smooth;
+   }
+   
+   body {
+       background-color: #040406; /* Preto profundo que destaca os elementos neon */
+       color: #f3f4f6;
+       line-height: 1.6;
+       padding-top: 120px;
+       overflow-x: hidden;
+   }
+   
+   /* Animação de pulso elétrico para elementos em destaque */
+   @keyframes pulsoNeon {
+       0% { box-shadow: 0 0 15px rgba(57, 255, 20, 0.2); }
+       50% { box-shadow: 0 0 30px rgba(57, 255, 20, 0.5); }
+       100% { box-shadow: 0 0 15px rgba(57, 255, 20, 0.2); }
+   }
+   
+   /* Animação para gradientes que se movem nos botões */
+   @keyframes gradientMoviment {
+       0% { background-position: 0% 50%; }
+       50% { background-position: 100% 50%; }
+       100% { background-position: 0% 50%; }
+   }
+   
+   /* ==========================================================================
+      2. MENU SUPERIOR INTERATIVO (EFEITO GLASSMORPHISM FLUTUANTE)
+      ========================================================================== */
+   .topo {
+       position: fixed;
+       top: 20px;
+       left: 5%;
+       width: 90%;
+       z-index: 1000;
+       display: flex;
+       justify-content: space-between;
+       align-items: center;
+       padding: 15px 40px;
+       background: rgba(10, 10, 15, 0.75);
+       backdrop-filter: blur(15px);
+       -webkit-backdrop-filter: blur(15px);
+       border-radius: 50px;
+       border: 1px solid rgba(255, 69, 0, 0.2);
+       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+       transition: all 0.4s ease;
+   }
+   
+   /* Efeito dinâmico quando o usuário passa o mouse na barra inteira */
+   .topo:hover {
+       border-color: rgba(57, 255, 20, 0.4);
+       box-shadow: 0 20px 50px rgba(57, 255, 20, 0.1);
+   }
+   
+   .logo-area {
+       display: flex;
+       align-items: center;
+       gap: 15px;
+       cursor: pointer;
+   }
+   
+   .logo-area img {
+       height: 50px;
+       width: auto;
+       filter: drop-shadow(0 0 8px rgba(55, 255, 20, 0.4));
+       transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+   }
+   
+   .logo-area:hover img {
+       transform: scale(1.15) rotate(-5deg);
+   }
+   
+   .logo-area span {
+       font-weight: 900;
+       font-size: 1.3rem;
+       letter-spacing: -0.5px;
+       background: linear-gradient(90deg, #ffffff, #a3a3a3);
+       -webkit-background-clip: text;
+       -webkit-text-fill-color: transparent;
+       text-transform: uppercase;
+   }
+   
+   /* Links de Navegação com Micro-Interações */
+   nav {
+       display: flex;
+       gap: 10px;
+   }
+   
+   nav a {
+       text-decoration: none;
+       color: #9ca3af;
+       font-weight: 600;
+       font-size: 0.95rem;
+       padding: 10px 22px;
+       border-radius: 30px;
+       position: relative;
+       transition: all 0.3s ease;
+   }
+   
+   nav a:hover, nav a.ativo {
+       background-color: #ff4500;
+       color: #ffffff;
+       box-shadow: 0 0 25px rgba(255, 69, 0, 0.5);
+       transform: translateY(-2px);
+   }
+   
+   /* ==========================================================================
+      3. LAYOUT PRINCIPAL (MAIN) E SEÇÕES ASSIMÉTRICAS
+      ========================================================================== */
+   .main {
+       max-width: 1400px;
+       margin: 40px auto;
+       padding: 0 30px;
+       display: grid;
+       grid-template-columns: 1.2fr 0.8fr;
+       gap: 60px;
+   }
+   
+   .main-texto {
+       display: flex;
+       flex-direction: column;
+       justify-content: center;
+   }
+   
+   .main-texto h1 {
+       font-size: 3.8rem;
+       font-weight: 900;
+       line-height: 1.1;
+       color: #ffffff;
+       margin-bottom: 25px;
+       letter-spacing: -1.5px;
+   }
+   
+   .linha {
+       width: 100px;
+       height: 6px;
+       background: linear-gradient(90deg, #39ff14, #ff4500);
+       margin-bottom: 30px;
+       border-radius: 10px;
+       box-shadow: 0 0 15px rgba(57, 255, 20, 0.4);
+   }
+   
+   .main-texto p {
+       font-size: 1.2rem;
+       margin-bottom: 40px;
+       color: #d1d5db;
+       max-width: 90%;
+   }
+   
+   /* Botões Brutalistas com Preenchimento Dinâmico */
+   .botao {
+       display: inline-block;
+       align-self: flex-start;
+       text-decoration: none;
+       background: linear-gradient(135deg, #ff4500, #ff7300, #ff4500);
+       background-size: 200% 200%;
+       animation: gradientMoviment 4s ease infinite;
+       color: #ffffff;
+       padding: 18px 45px;
+       border-radius: 14px;
+       font-weight: 800;
+       text-transform: uppercase;
+       letter-spacing: 1px;
+       transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+       box-shadow: 0 10px 30px rgba(255, 69, 0, 0.3);
+       border: none;
+   }
+   
+   .botao:hover {
+       transform: translateY(-4px) scale(1.02);
+       box-shadow: 0 20px 40px rgba(255, 69, 0, 0.5), 0 0 0 5px rgba(255, 69, 0, 0.15);
+   }
+   
+   /* Card de Destaque com Leve Rotação Tridimensional */
+   .main-imagem .apresentacao {
+       background-color: #0c0c14;
+       padding: 45px 35px;
+       border-radius: 24px;
+       box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+       text-align: center;
+       border: 1px solid rgba(255, 255, 255, 0.04);
+       transform: rotate(1deg);
+       transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+   }
+   
+   .main-imagem .apresentacao:hover {
+       transform: rotate(0deg) scale(1.02);
+       border-color: rgba(255, 69, 0, 0.3);
+   }
+   
+   .placeholder-geometrico {
+       height: 220px;
+       background: radial-gradient(circle at center, #141424 0%, #06060a 100%);
+       border-radius: 16px;
+       margin-bottom: 30px;
+       display: flex;
+       align-items: center;
+       justify-content: center;
+       font-size: 5rem;
+       color: #39ff14;
+       text-shadow: 0 0 25px rgba(57, 255, 20, 0.6);
+       border: 1px dashed rgba(57, 255, 20, 0.3);
+   }
+   
+   /* ==========================================================================
+      4. SEÇÃO CONTEÚDO EXPANDIDO (SOBRE O COLÉGIO)
+      ========================================================================== */
+   .conteudo {
+       grid-column: span 2;
+       background: linear-gradient(145deg, #0a0a10 0%, #050508 100%);
+       padding: 60px;
+       border-radius: 32px;
+       margin-top: 40px;
+       box-shadow: 0 30px 70px rgba(0, 0, 0, 0.7);
+       border-right: 1px solid rgba(57, 255, 20, 0.05);
+       border-bottom: 1px solid rgba(57, 255, 20, 0.05);
+   }
+   
+   .conteudo .texto h2 {
+       font-size: 2.5rem;
+       font-weight: 900;
+       margin-bottom: 25px;
+       color: #ffffff;
+       letter-spacing: -1px;
+   }
+   
+   .conteudo .texto p {
+       font-size: 1.15rem;
+       color: #9ca3af;
+       margin-bottom: 20px;
+   }
+   
+   /* Bloco Destaque Crítico Interativo */
+   .bloco-destaque {
+       background-color: #020204;
+       border-left: 6px solid #39ff14;
+       padding: 35px 40px;
+       border-radius: 4px 24px 24px 4px;
+       margin-top: 40px;
+       position: relative;
+       animation: pulsoNeon 4s infinite ease-in-out;
+   }
+   
+   .bloco-destaque .aspas {
+       font-size: 6rem;
+       color: rgba(57, 255, 20, 0.12);
+       position: absolute;
+       top: -20px;
+       left: 20px;
+       font-family: Georgia, serif;
+   }
+   
+   .bloco-destaque p {
+       font-style: italic;
+       color: #e5e7eb;
+       font-size: 1.25rem;
+       position: relative;
+       z-index: 1;
+   }
+   
+   /* ==========================================================================
+      5. SEÇÃO CARDS DE DIFERENCIAIS (CYBER CARDS REATIVOS)
+      ========================================================================== */
+   .diferenciais {
+       grid-column: span 2;
+       margin-top: 60px;
+       text-align: center;
+   }
+   
+   .diferenciais h2 {
+       font-size: 2.8rem;
+       font-weight: 900;
+       color: #ffffff;
+       margin-bottom: 45px;
+       letter-spacing: -1px;
+   }
+   
+   .cards-diferenciais {
+       display: grid;
+       grid-template-columns: repeat(3, 1fr);
+       gap: 30px;
+   }
+   
+   .card {
+       background-color: #0c0c14;
+       padding: 45px 30px;
+       border-radius: 20px;
+       box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+       transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+       border: 1px solid rgba(255, 255, 255, 0.02);
+       position: relative;
+       overflow: hidden;
+   }
+   
+   /* Faixa brilhante que acende no topo de cada Card */
+   .card::before {
+       content: '';
+       position: absolute;
+       top: 0;
+       left: 0;
+       width: 100%;
+       height: 4px;
+       background: linear-gradient(90deg, #ff4500, #39ff14);
+       opacity: 0.7;
+       transition: opacity 0.3s ease;
+   }
+   
+   /* Efeito Hover do Card (Elevação e Brilho Verde) */
+   .card:hover {
+       transform: translateY(-12px) scale(1.02);
+       box-shadow: 0 25px 50px rgba(57, 255, 20, 0.15);
+       border-color: rgba(57, 255, 20, 0.3);
+   }
+   
+   .card-icone {
+       font-size: 2.8rem;
+       margin-bottom: 20px;
+       filter: drop-shadow(0 0 10px rgba(255, 69, 0, 0.4));
+       transition: transform 0.3s ease;
+   }
+   
+   .card:hover .card-icone {
+       transform: scale(1.2);
+   }
+   
+   .card h3 {
+       font-size: 1.5rem;
+       color: #ffffff;
+       margin-bottom: 15px;
+       font-weight: 800;
+   }
+   
+   .card p {
+       font-size: 1rem;
+       color: #9ca3af;
+   }
+   
+   /* ==========================================================================
+      6. PÁGINA PROFESSORES (AURAS NEON NOS AVATARES)
+      ========================================================================== */
+   .card-professor {
+       display: flex;
+       flex-direction: column;
+       align-items: center;
+   }
+   
+   .avatar-css {
+       width: 110px;
+       height: 110px;
+       border-radius: 50%;
+       display: flex;
+       align-items: center;
+       justify-content: center;
+       font-size: 2.6rem;
+       margin-bottom: 20px;
+       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+       border: 3px solid transparent;
+       background-origin: border-box;
+       background-clip: content-box, border-box;
+       transition: transform 0.4s ease, box-shadow 0.4s ease;
+   }
+   
+   .card-professor:hover .avatar-css {
+       transform: scale(1.1) rotate(10deg);
+   }
+   
+   /* Configuração de Degradês Dinâmicos para cada área docente */
+   .avatar-linguagens { 
+       background-image: linear-gradient(#0c0c14, #0c0c14), linear-gradient(135deg, #ff4500, #ff8c00); 
+       box-shadow: 0 0 20px rgba(255, 69, 0, 0.2);
+   }
+   .card-professor:hover .avatar-linguagens { box-shadow: 0 0 30px rgba(255, 69, 0, 0.6); }
+   
+   .avatar-exatas { 
+       background-image: linear-gradient(#0c0c14, #0c0c14), linear-gradient(135deg, #39ff14, #00ffaa); 
+       box-shadow: 0 0 20px rgba(57, 255, 20, 0.2);
+   }
+.card-professor:hover .avatar-exatas { box-shadow: 0 0 30px rgba(57, 255, 20, 0.6); }.avatar-tecnico {background-image: linear-gradient(#0c0c14, #0c0c14), linear-gradient(135deg, #00bfff, #39ff14);box-shadow: 0 0 20px rgba(0, 191, 255, 0.2);}.card-professor:hover .avatar-tecnico { box-shadow: 0 0 30px rgba(57, 255, 20, 0.6); }/* ==========================================================================7. PÁGINA DE CONTATO (FORMULÁRIOS DE ALTA PERFORMANCE VISUAL)========================================================================== */.formulario-container {max-width: 900px;margin: 0 auto;}.subtitulo-form {color: #9ca3af;margin-bottom: 40px;font-size: 1.1rem;}.form-contato {display: flex;flex-direction: column;gap: 25px;}.grupo-campo {display: flex;flex-direction: column;gap: 10px;text-align: left;}.grupo-campo label {font-weight: 600;color: #ffffff;font-size: 0.95rem;letter-spacing: 0.5px;}.grupo-campo input,.grupo-campo select,.grupo-campo textarea {width: 100%;padding: 16px 20px;border: 2px solid #1c1c28;border-radius: 14px;background-color: #06060a;color: #ffffff;font-size: 1rem;outline: none;transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);}/* Efeito Elétrico quando o usuário clica ou digita nos campos */.grupo-campo input:focus,.grupo-campo select:focus,.grupo-campo textarea:focus {border-color: #39ff14;background-color: #0c0c14;box-shadow: 0 0 20px rgba(57, 255, 20, 0.25);transform: scale(1.01);}.grupo-campo-duplo {display: grid;grid-template-columns: 1fr 1fr;gap: 25px;}/* Botão de Envio de Mensagem customizado em Verde Fluorescente */.botao-enviar {background: linear-gradient(135deg, #39ff14, #00cc29, #39ff14);background-size: 200% 200%;animation: gradientMoviment 4s ease infinite;color: #000000;cursor: pointer;align-self: flex-start;border: none;font-weight: 900;}.botao-enviar:hover {background: linear-gradient(135deg, #52ff34, #00e62e);box-shadow: 0 15px 35px rgba(57, 255, 20, 0.5);color: #000000;}/* Canais Laterais de Atendimento */.canais-atendimento p {margin-bottom: 20px;font-size: 1.1rem;text-align: left;}.divisor-contato {border: 0;height: 1px;background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);margin: 30px 0;}/* ==========================================================================8. PÁGINA CALENDÁRIO (LINHA DO TEMPO LINDA E CONECTADA)========================================================================== */.timeline-container {display: flex;flex-direction: column;gap: 35px;max-width: 900px;margin: 50px auto 0 auto;text-align: left;position: relative;}/* Linha condutora de energia de fundo */.timeline-container::before {content: '';position: absolute;top: 0;left: 120px;width: 2px;height: 100%;background: linear-gradient(to bottom, #ff4500, #39ff14, #ff4500);box-shadow: 0 0 15px rgba(57, 255, 20, 0.3);}.timeline-item {display: flex;gap: 45px;align-items: flex-start;}.timeline-data {width: 100px;font-weight: 900;font-size: 1.1rem;text-transform: uppercase;color: #39ff14;text-shadow: 0 0 12px rgba(57, 255, 20, 0.5);text-align: right;padding-top: 22px;}.timeline-conteudo {flex: 1;background-color: #0c0c14;padding: 30px;border-radius: 18px;border: 1px solid rgba(255, 255, 255, 0.02);box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);}.timeline-conteudo h3 {color: #ffffff;font-size: 1.3rem;margin-bottom: 10px;font-weight: 800;}/* Interação ao arrastar/passar o mouse pela linha do tempo */.timeline-item:hover .timeline-conteudo {transform: translateX(8px);border-color: rgba(255, 69, 0, 0.4);box-shadow: 0 15px 40px rgba(255, 69, 0, 0.15);}/* ==========================================================================9. RODAPÉ INSTITUCIONAL (FOOTER)========================================================================== */.rodape {margin-top: 100px;padding: 40px 20px;background-color: #020204;border-top: 1px solid rgba(255, 255, 255, 0.03);text-align: center;}.rodape p {font-size: 0.95rem;color: #6b7280;margin-bottom: 8px;}/* ==========================================================================10. RESPONSIVIDADE E ADAPTAÇÃO PARA CELULARES========================================================================== */@media (max-width: 968px) {.main {grid-template-columns: 1fr;gap: 40px;}.topo {width: 95%;left: 2.5%;padding: 15px 25px;}nav {display: none; /* Em sistemas de produção, aqui entraria o menu hamburguer */}.main-texto h1 {font-size: 2.6rem;}.cards-diferenciais {grid-template-columns: 1fr;}.grupo-campo-duplo {grid-template-columns: 1fr;}.timeline-container::before {left: 20px;}.timeline-item {flex-direction: column;gap: 10px;}.timeline-data {text-align: left;width: auto;padding-left: 45px;}.timeline-conteudo {margin-left: 45px;}}   
